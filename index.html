@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#54228f">
+  <meta name="description" content="Bài học Hóa học 10 có video tương tác về xu hướng biến đổi tính chất nguyên tử.">
+  <title>Hóa học 10 | Xu hướng biến đổi tính chất nguyên tử</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">⚗</div>
+    <div><div class="eyebrow">HÓA HỌC 10 · BÀI HỌC TƯƠNG TÁC</div><h1>Khám phá xu hướng tuần hoàn</h1></div>
+  </header>
+  <main class="container">
+    <section id="intro" class="intro card">
+      <div class="tag">🧪 HỌC QUA VIDEO</div>
+      <h2>Xu hướng biến đổi một số tính chất của nguyên tử</h2>
+      <p>Quan sát video, dừng tại các câu hỏi và trả lời đúng để tiếp tục bài học.</p>
+      <div class="student-grid">
+        <label>Họ và tên<input id="studentName" type="text" maxlength="100" autocomplete="name" placeholder="Nhập họ và tên của em" required></label>
+        <label>Lớp<input id="className" type="text" maxlength="30" placeholder="Ví dụ: 10A1" required></label>
+      </div>
+      <button id="startBtn" class="primary start-btn">Bắt đầu học <span>→</span></button>
+      <p id="formError" class="error" role="alert"></p>
+    </section>
+
+    <section id="lessonSection" class="card lesson-card hidden">
+      <div class="lesson-heading"><div><div class="eyebrow">VIDEO BÀI GIẢNG</div><h2>Quan sát và trả lời câu hỏi</h2></div><div class="live-pill"><i></i> Đang học</div></div>
+      <div class="video-wrap">
+        <video id="lessonVideo" playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback">
+          <source src="assets/lesson.mp4" type="video/mp4">
+          Trình duyệt của em không hỗ trợ phát video.
+        </video>
+        <div id="videoCover" class="video-cover"><div class="play-symbol">▶</div><span>Nhấn bắt đầu để phát video</span></div>
+      </div>
+      <div class="video-meta"><span id="timeLabel">00:00 / 06:56</span><span id="checkpointLabel">Câu hỏi: 0/6</span></div>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <div class="progress-caption"><span>Tiến độ hoàn thành</span><strong id="progressText">0%</strong></div>
+      <div class="stats-grid">
+        <div class="stat"><b id="doneCount">0/6</b><span>Câu đã hoàn thành</span></div>
+        <div class="stat"><b id="wrongCount">0</b><span>Lượt trả lời sai</span></div>
+        <div class="stat"><b id="studyTime">00:00</b><span>Thời gian học</span></div>
+      </div>
+      <p class="hint">🔒 Video không cho tua qua câu hỏi. Nếu trả lời sai, video sẽ quay lại 10 giây để em xem lại kiến thức.</p>
+    </section>
+
+    <section id="completeSection" class="card complete-card hidden">
+      <div class="complete-icon">🏆</div><h2>Chúc mừng em đã hoàn thành bài học!</h2>
+      <p id="completeMessage"></p>
+      <div id="saveStatus" class="save-status">Đang gửi kết quả học tập…</div>
+      <button id="replayBtn" class="secondary">Xem lại bài học</button>
+    </section>
+  </main>
+
+  <div id="questionOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+    <div class="question-panel">
+      <div class="question-top"><span class="question-chip">⚡ KIỂM TRA NHANH</span><span id="questionNumber">CÂU 1/6</span></div>
+      <h2 id="questionTitle">Câu hỏi</h2>
+      <div id="answerOptions" class="options"></div>
+      <p id="answerFeedback" class="feedback" aria-live="polite">Chọn một đáp án để tiếp tục video.</p>
+      <p class="required-note">Em cần trả lời đúng câu hỏi này để học tiếp.</p>
+    </div>
+  </div>
+  <footer>🌱 Học chủ động – Hiểu bản chất – Vận dụng kiến thức</footer>
+  <script src="app.js"></script>
+</body>
+</html>
